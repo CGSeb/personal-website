@@ -287,8 +287,9 @@ test.describe('keyboard, screen readers and languages (US5)', () => {
     const keys = await list.evaluateAll((buttons) =>
       buttons.map((b) => b.getAttribute('data-key')),
     );
-    expect(keys.slice(0, 3)).toEqual([
+    expect(keys.slice(0, 4)).toEqual([
       'project/lesson-folk',
+      'project/factorydeck',
       'project/portfolio-3d',
       'project/voxelshift',
     ]);
@@ -408,6 +409,7 @@ test.describe('day and night (spec 003, US3)', () => {
     const nodes = await page.evaluate(() => window.__scene!.roomNodes());
     for (const name of [
       'room.baked',
+      'featured.factorydeck',
       'featured.lesson-folk',
       'featured.portfolio-3d',
       'featured.voxelshift',

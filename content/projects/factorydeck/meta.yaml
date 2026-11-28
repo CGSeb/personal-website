@@ -1,0 +1,33 @@
+id: factorydeck
+title:
+  fr: FactoryDeck
+  en: FactoryDeck
+summary:
+  fr: Le tableau de bord libre et local d'une usine logicielle d'agents IA, pour voir où elle bloque et la rendre plus autonome.
+  en: An open-source, local-first dashboard for an AI agent software factory, to see where it stalls and make it more autonomous.
+role:
+  fr: Créateur, conception et développement
+  en: Creator, design and development
+period: { start: 2026-11 }
+categories: [web]
+technologies: [typescript, react, nodejs, postgresql, ai]
+cover:
+  src: ./cover.webp
+  alt:
+    fr: "Vue d'ensemble de FactoryDeck sur des données de démonstration : les issues rangées de prêtes à fusionnées, avec leur score de sérénité et leur coût en tokens"
+    en: "FactoryDeck overview on demo data: issues sorted from ready to merged, with their serenity score and token cost"
+gallery:
+  - src: ./screen-issue.webp
+    alt:
+      fr: "Histoire d'une issue : construction, revue, fusion refusée sous le seuil, reprise, nouvelle revue puis fusion autorisée"
+      en: "Story of an issue: build, review, merge refused below the threshold, rework, second review, then merge allowed"
+  - src: ./screen-frictions.webp
+    alt:
+      fr: "Page des frictions : les erreurs des agents par jour, par catégorie et par outil"
+      en: "Frictions page: agent errors by day, by category and by tool"
+links:
+  - { kind: code, url: https://github.com/CGSeb/factorydeck }
+  - { kind: other, url: https://github.com/CGSeb/factorydeck-skills, label: { fr: Les skills de l'usine, en: The factory skills } }
+  - { kind: other, url: https://github.com/CGSeb/factorydeck/releases/tag/v1.0.0, label: { fr: Version 1.0, en: Release 1.0 } }
+experience: [cg-seb]
+featured: true

@@ -324,8 +324,7 @@ def build_tower_geometry():
     # Floating shelf on the slats, with plants and books.
     b.box("walnut", 1.4, 0.035, 0.34, -1.2, 2.0, -H + 0.21)
     _plant(b, -1.65, 2.0175, -H + 0.25, 0.7, dark=True)  # leaves clear of the slats
-    _books(b, -H + 0.16, 2.0175, -1.25, -0.75, axis="x", depth=0.18)
-    b.cylinder("ceramic", 0.06, 0.16, -0.62, 2.1, -H + 0.15, 16)
+    _books(b, -H + 0.16, 2.0175, -1.3, -0.9, axis="x", depth=0.18)
 
     # North wall, east part: the experience board, a large cork board in a walnut frame under a
     # brass picture lamp (the cards and their chevrons are placed by the scene); a snake
@@ -395,11 +394,13 @@ def tower_markers(lights):
     room_markers(
         lamps=(lights["floor_lamp"], lights["desk_lamp"], lights["spot_board"]),
         # Dedicated objects: LessonFolk's cap on the west arm, this portfolio on the main
-        # screen in front of the chair, Voxel Shift's logo on the right.
+        # screen in front of the chair, FactoryDeck's factory on the right, Voxel Shift's logo
+        # on the floating shelf.
         featured={
             "lesson-folk": (-H + 0.33, top, -1.12, math.pi / 2),
             "portfolio-3d": (-0.55, top, -H + 0.3, 0.0),
-            "voxelshift": (0.45, top, -H + 0.36, 0.0),
+            "factorydeck": (0.43, top, -H + 0.36, 0.0),
+            "voxelshift": (-0.68, 2.0175, -H + 0.24, 0.0),
         },
         # Another project (none yet) gets a screen on the left of the north arm.
         projects=[(-1.3, top, -H + 0.3, 0.0)],
@@ -614,8 +615,9 @@ def build_tower_room_baked(out=None, bake=True, name="room"):
 
 # ---------------------------------------------------------------------------------------------
 # The room's objects, placed by the scene at the slots: lit diploma frames, experience cards,
-# and the dedicated objects of LessonFolk (a graduation cap) and Voxel Shift (its logo). They
-# keep real-time materials; the scene reads the names label, pin, lamp, neon and glow.
+# and the dedicated objects of LessonFolk (a graduation cap), FactoryDeck (a little factory)
+# and Voxel Shift (its logo). They keep real-time materials; the scene reads the names label,
+# pin, lamp, neon and glow.
 
 
 def tower_object_materials():
@@ -639,6 +641,8 @@ def tower_object_materials():
     mat_plain("screen", "#e8eaf6", rough=0.4)
     mat_plain("bezel", "#16171a", rough=0.5)
     mat_plain("stand", "#5a5d63", rough=0.35, metal=1.0)
+    mat_plain("teal", "#14958a", rough=0.5)
+    mat_plain("teal-dark", "#0b5c56", rough=0.5)
     avatar_materials()
 
 
@@ -723,6 +727,53 @@ def build_tower_voxelshift():
     for py, px1 in ((145, 75), (185, 98), (218, 120)):
         _capsule(b, "neon", *pt(15, py), *pt(px1, py), w * 0.95, 0.03)
     b.build("voxelshift", bevel=0.002)
+
+
+def _prism(b, material, outline, z0, z1):
+    """Extrudes a side-view outline of (x, y) points from depth z0 to z1."""
+    bm = b._bm(material)
+    back = [bm.verts.new(P(x, y, z0)) for x, y in outline]
+    front = [bm.verts.new(P(x, y, z1)) for x, y in outline]
+    faces = [bm.faces.new(front), bm.faces.new(list(reversed(back)))]
+    for i in range(len(outline)):
+        j = (i + 1) % len(outline)
+        faces.append(bm.faces.new((back[i], back[j], front[j], front[i])))
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
+def build_tower_factorydeck():
+    """FactoryDeck: a little factory with the silhouette of its logo (two sawtooth roofs and a
+    chimney), lit windows (`lamp`), and three puffs of smoke like the logo's three dots."""
+    b = Builder(collections.defaultdict(lambda: None))
+    b.box("base", 0.42, 0.025, 0.22, 0, 0.0125, 0)
+    s = 0.34 / 15  # one unit of the logo's 32 px grid (src/ui/public/logo.svg)
+    pt = lambda x, y: (-0.17 + x * s, 0.025 + y * s)
+    hall = [pt(*p) for p in ((0, 0), (15, 0), (15, 6), (8, 6), (8, 9), (4, 6), (4, 9), (0, 6))]
+    _prism(b, "teal", hall, -0.065, 0.065)
+    # Roof lights on the upright face of each sawtooth, and darker slopes.
+    for x0 in (0, 4):
+        (ax, ay), (cx, cy) = pt(x0, 6), pt(x0 + 4, 9)
+        b.box("lamp", 0.004, 2 * s, 0.1, cx + 0.002, cy - 1.4 * s, 0)
+        length, angle = math.hypot(cx - ax, cy - ay), math.atan2(cy - ay, cx - ax)
+        m = (
+            Matrix.Translation(P((ax + cx) / 2 - 0.002, (ay + cy) / 2 + 0.003, 0))
+            @ Matrix.Rotation(-angle, 4, "Y")
+            @ Matrix.Diagonal((length, 0.136, 0.007, 1))
+        )
+        bmesh.ops.create_cube(b._bm("teal-dark"), size=1, matrix=m)
+    b.box("teal-dark", 7 * s, 0.01, 0.136, pt(11.5, 0)[0], pt(0, 6)[1] + 0.003, 0)
+    # Chimney, flush with the front so the logo's outline reads, with a white rim.
+    chx = pt(13.5, 0)[0]
+    b.box("teal", 3 * s, 6.5 * s, 3 * s, chx, pt(0, 9.25)[1], 0.065 - 1.5 * s)
+    b.box("mat", 3.5 * s, 0.018, 3.5 * s, chx, pt(0, 12.6)[1], 0.065 - 1.5 * s)
+    for dx, dy, r in ((0.004, 0.04, 0.017), (-0.02, 0.078, 0.023), (-0.058, 0.11, 0.029)):
+        b.sphere("mat", r, chx + dx, pt(0, 12.6)[1] + dy, 0.03)
+    # Front: three lit windows and a door.
+    for x in (2.2, 5.6, 9):
+        b.box("lamp", 2 * s, 2 * s, 0.006, pt(x, 0)[0], pt(0, 3.4)[1], 0.067)
+    b.box("mat", 2.4 * s, 3.8 * s, 0.008, pt(12.8, 0)[0], pt(0, 1.9)[1], 0.067)
+    b.box("teal-dark", 1.8 * s, 3.4 * s, 0.006, pt(12.8, 0)[0], pt(0, 1.7)[1], 0.07)
+    b.build("factorydeck", bevel=0.002)
 
 
 def build_tower_monitor(name):
@@ -965,7 +1016,8 @@ TOWER_OBJECTS = {
     "generic-experience": (build_tower_experience, 1.0),
     "generic-project": (lambda: build_tower_monitor("generic-project"), 1.0),
     "featured/lesson-folk": (build_tower_lesson_folk, 1.5),
-    "featured/voxelshift": (build_tower_voxelshift, 1.4),
+    "featured/factorydeck": (build_tower_factorydeck, 1.4),
+    "featured/voxelshift": (build_tower_voxelshift, 0.9),
     # This portfolio: the main computer's screen, showing the site.
     "featured/portfolio-3d": (lambda: build_tower_monitor("portfolio-3d"), 1.1),
 }
