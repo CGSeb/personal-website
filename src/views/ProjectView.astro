@@ -1,9 +1,11 @@
 ---
-import { getImage, Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Period from '../components/Period.astro';
 import ProjectLinks from '../components/ProjectLinks.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ZoomableImage from '../components/ZoomableImage.astro';
 import { findById, getSite, labelOf } from '../content';
 import { alternateOf, SECTIONS, slugFor, urlFor, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -65,16 +67,14 @@ const jsonLd = graph(
     </header>
 
     {project.cover && (
-      <Picture
+      <ZoomableImage
+        lang={lang}
         src={project.cover.image}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
         widths={[640, 1024, 1600]}
         sizes={imageSizes}
         alt={project.cover.alt[lang]}
         class="cover"
-        loading="eager"
-        fetchpriority="high"
+        eager
       />
     )}
 
@@ -131,10 +131,9 @@ const jsonLd = graph(
         <h2 id="gallery-title">{t(lang, 'project.gallery')}</h2>
         <div class="gallery">
           {project.gallery.map((img) => (
-            <Picture
+            <ZoomableImage
+              lang={lang}
               src={img.image}
-              formats={['avif', 'webp']}
-              fallbackFormat="webp"
               widths={[480, 960]}
               sizes="(min-width: 48rem) 50vw, 100vw"
               alt={img.alt[lang]}
@@ -207,6 +206,8 @@ const jsonLd = graph(
       )}
     </nav>
   </article>
+
+  {(project.cover || project.gallery.length > 0) && <Lightbox lang={lang} />}
 </BaseLayout>
 
 <style>
@@ -219,11 +220,13 @@ const jsonLd = graph(
     max-width: var(--text-width);
   }
   .project :global(.cover) {
+    margin-block: var(--space-l);
+  }
+  .project :global(.cover img) {
     width: 100%;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-2);
-    margin-block: var(--space-l);
     aspect-ratio: 16 / 10;
     object-fit: cover;
   }
@@ -241,6 +244,7 @@ const jsonLd = graph(
     margin-block: var(--space-xl);
   }
   .gallery {
+    align-items: start;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--space-m);

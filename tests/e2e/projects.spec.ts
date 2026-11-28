@@ -84,5 +84,5 @@ for (const lang of ['fr', 'en'] as const) {
 test('the list shows every published project of the seed content', async ({ page }) => {
   const response = await page.goto('/fr/projets/');
   expect(response?.ok()).toBe(true);
-  await expect(page.locator('.project-card')).toHaveCount(3);
+  await expect(page.locator('.project-card')).toHaveCount(4);
 });

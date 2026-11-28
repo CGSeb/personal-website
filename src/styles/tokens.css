@@ -30,6 +30,9 @@
   --palette-umber-16: rgb(50 32 18 / 0.16);
   --palette-black-50: rgb(0 0 0 / 0.5);
   --palette-black-55: rgb(0 0 0 / 0.55);
+  --palette-black-70: rgb(10 10 12 / 0.7);
+  --palette-black-94: rgb(10 10 12 / 0.94);
+  --palette-white-40: rgb(255 255 255 / 0.4);
   --palette-white: #ffffff;
   --palette-black: #000000;
 
@@ -49,6 +52,11 @@
   --color-ongoing: var(--palette-moss-600);
   --scene-bg: var(--palette-linen-100);
   --scene-highlight: var(--palette-amber-400);
+  /* The enlarged image view stays dark in both themes. */
+  --viewer-bg: var(--palette-black-94);
+  --viewer-button-bg: var(--palette-black-70);
+  --viewer-text: var(--palette-cream-100);
+  --viewer-border: var(--palette-white-40);
   --shadow-1: 0 4px 16px var(--palette-umber-10);
   --shadow-2: 0 10px 28px var(--palette-umber-16);
 

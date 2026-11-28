@@ -1,0 +1,137 @@
+---
+// The enlarged view of the page's `data-zoom` links: a modal <dialog>, so the browser handles
+// the focus trap, Escape and the return of the focus to the link.
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<dialog class="lightbox" aria-label={t(lang, 'image.viewer')}>
+  <figure>
+    <img alt="" />
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="close" aria-label={t(lang, 'image.close')}>✕</button>
+  <button type="button" class="previous" aria-label={t(lang, 'image.previous')}>←</button>
+  <button type="button" class="next" aria-label={t(lang, 'image.next')}>→</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]')];
+  if (dialog && links.length > 0) {
+    const image = dialog.querySelector('img')!;
+    const caption = dialog.querySelector('figcaption')!;
+    const previous = dialog.querySelector<HTMLButtonElement>('.previous')!;
+    const next = dialog.querySelector<HTMLButtonElement>('.next')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const link = links[current]!;
+      const alt = link.querySelector('img')!.alt;
+      image.src = link.href;
+      image.alt = alt;
+      caption.textContent = alt;
+    };
+
+    previous.hidden = next.hidden = links.length < 2;
+    links.forEach((link, index) =>
+      link.addEventListener('click', (event) => {
+        // A modified click keeps its usual meaning: the large file in a new tab or window.
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(index);
+        dialog.showModal();
+      }),
+    );
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    // A click anywhere but on a button closes the view, the image included.
+    dialog.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('button')) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (links.length < 2) return;
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    // The next opening must not flash the previous image.
+    dialog.addEventListener('close', () => image.removeAttribute('src'));
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 3.75rem var(--space-m);
+    border: 0;
+    background: var(--viewer-bg);
+    color: var(--viewer-text);
+    cursor: zoom-out;
+  }
+  .lightbox[open] {
+    display: grid;
+  }
+  figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: var(--space-s);
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  figcaption {
+    max-width: var(--text-width);
+    font-size: var(--step--1);
+    text-align: center;
+  }
+  button {
+    position: absolute;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--viewer-border);
+    border-radius: var(--radius-s);
+    background: var(--viewer-button-bg);
+    color: inherit;
+    font-size: var(--step-1);
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:hover {
+    border-color: currentColor;
+  }
+  .close {
+    top: var(--space-s);
+    right: var(--space-m);
+  }
+  .previous {
+    bottom: var(--space-s);
+    left: var(--space-m);
+  }
+  .next {
+    bottom: var(--space-s);
+    right: var(--space-m);
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+</style>
