@@ -48,6 +48,41 @@ e-mail avant la mise en ligne.
 | `/llms.txt`, `/llms-full.txt` | pour les agents IA |
 | `/data/portfolio.json` | export public du contenu (ce que montrent les panneaux de la scène) |
 
+## Les fiches et la newsletter
+
+Les fiches promises dans les vidéos de la chaîne YouTube ont leur page d'inscription, en français
+seulement (exception à la règle bilingue : la chaîne est en français) :
+
+| Adresse | Contenu |
+|---|---|
+| `/fr/fiches/agent-ia/` | page d'inscription de la fiche « Es-tu coincé dans ton agent IA ? » |
+| `/fiches/fiche-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
+| `/fr/confidentialite/` | ce que deviennent les adresses e-mail |
+| `/fr/mentions-legales/` | mentions légales de tout le site |
+
+Le formulaire fonctionne sans JavaScript. Il est envoyé à `/api/inscription`, un petit service Node
+sans dépendance ([`services/inscription/`](services/inscription/)) qui ajoute l'adresse dans Lumail
+avec l'étiquette de la fiche, puis renvoie le visiteur sur `#merci` ou `#erreur`. Lumail envoie
+l'e-mail de confirmation, puis la fiche. Si le service tombe, le reste du site continue.
+
+Le service n'enregistre rien et n'écrit aucune adresse dans ses journaux. Une personne désinscrite
+n'est pas réinscrite par le formulaire : n'importe qui pourrait taper son adresse.
+
+**Mise en service**, sur le serveur, à côté de `docker-compose.yml` (Docker Compose 2.24 ou plus) :
+créer `signup.env` avec une ligne `LUMAIL_API_KEY=…` (clé créée dans Lumail, *API Keys*), lisible par
+son seul propriétaire (`chmod 600 signup.env`), puis `docker compose pull && docker compose up -d`.
+La clé ne va jamais dans le dépôt. Pour revenir à une version
+publiée avant ce service avec `PORTFOLIO_TAG`, ne relancer que le site :
+`docker compose up -d --no-deps site`.
+
+**Mentions légales** : adresse, téléphone et SIREN se remplissent dans
+[`src/data/legal.ts`](src/data/legal.ts). Un champ vide n'est pas affiché, et « Publish image » le
+signale.
+
+**Ajouter une fiche** : sa page dans `src/pages/fr/fiches/`, son adresse dans `FRENCH_PAGES`
+(`src/i18n/routes.ts`), son étiquette dans `RESOURCES` (`services/inscription/server.ts`), son PDF
+dans `public/fiches/`.
+
 ## Le style et le thème
 
 Toutes les couleurs, rayons, ombres et durées sont dans

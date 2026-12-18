@@ -70,6 +70,16 @@ export function urlFor(type: PageType, lang: Lang, slug?: string): string {
   }
 }
 
+/**
+ * Pages that exist in French only: those that go with the YouTube channel, which is in French, and
+ * the legal notice, required by French law. `scripts/check-seo.mjs` holds the same exception.
+ */
+export const FRENCH_PAGES = {
+  agentIa: '/fr/fiches/agent-ia/',
+  privacy: '/fr/confidentialite/',
+  legal: '/fr/mentions-legales/',
+} as const;
+
 /** Same page in the other language. Pass the element for element pages, the category id for categories. */
 export function alternateOf(type: PageType, lang: Lang, target?: Sluggable | string): string {
   const other = otherLang(lang);

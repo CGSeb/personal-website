@@ -15,6 +15,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Legal notice
+        run: |
+          if grep -nE "^ +(address|phone|siren): ''," src/data/legal.ts; then
+            echo "::warning file=src/data/legal.ts::The legal notice is incomplete: fill in the empty fields."
+          fi
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -27,3 +32,12 @@ jobs:
           tags: |
             ghcr.io/cgseb/personal-website:latest
             ghcr.io/cgseb/personal-website:${{ github.sha }}
+      - name: Newsletter sign-up service
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: signup
+          push: true
+          tags: |
+            ghcr.io/cgseb/personal-website:signup-latest
+            ghcr.io/cgseb/personal-website:signup-${{ github.sha }}

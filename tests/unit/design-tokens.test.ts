@@ -65,6 +65,10 @@ const PAIRS: [string, string[], number][] = [
   ['--color-on-accent', ['--color-accent'], 4.5],
   ['--color-ongoing', ['--color-surface'], 3],
   ['--color-border-strong', ['--color-bg', '--color-surface'], 3],
+  ['--resource-ink', ['--resource-paper', '--resource-orange'], 4.5],
+  ['--resource-muted', ['--resource-paper'], 4.5],
+  ['--resource-mint', ['--resource-ink'], 4.5],
+  ['--resource-green', ['--resource-paper'], 3],
   ['--color-focus', ['--color-bg', '--color-surface'], 3],
 ];
 

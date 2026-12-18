@@ -1,0 +1,100 @@
+---
+import { getSite } from '../../../content';
+import { FRENCH_PAGES } from '../../../i18n/routes';
+import ResourceLayout from '../../../layouts/ResourceLayout.astro';
+import { protectedMailto } from '../../../lib/email';
+
+const { profile } = await getSite();
+const mail = protectedMailto(profile.email);
+const mailLink = `<a href="${mail.href}">${mail.text}</a>`;
+---
+
+<ResourceLayout
+  title="Confidentialité : ce que je fais de ton adresse e-mail"
+  description="Quelles données je garde quand tu t'inscris à ma newsletter, pourquoi, où elles vont et comment les faire effacer."
+  path={FRENCH_PAGES.privacy}
+>
+  <div class="top">
+    <div class="container">
+      <h1>Ce que je fais de ton adresse e-mail</h1>
+    </div>
+  </div>
+  <div class="container text">
+    <div class="prose">
+      <p>Dernière mise à jour : 18 décembre 2026.</p>
+
+      <h2>Qui est responsable</h2>
+      <p>
+        {profile.name}, éditeur de ce site. Pour toute question ou demande, écris-moi à{' '}
+        <Fragment set:html={mailLink} />.
+      </p>
+
+      <h2>Quand tu t'inscris à la newsletter</h2>
+      <p>Je garde :</p>
+      <ul>
+        <li>ton adresse e-mail et la fiche que tu as demandée ;</li>
+        <li>la date de ta confirmation et l'adresse IP utilisée pour confirmer ;</li>
+        <li>les e-mails envoyés, leur ouverture et les clics sur leurs liens.</li>
+      </ul>
+      <p>
+        Je m'en sers pour t'envoyer la fiche et la newsletter : mes projets, mes méthodes et, de
+        temps en temps, mes formations et mes produits. Les ouvertures et les clics me servent à
+        savoir ce qui t'intéresse.
+      </p>
+      <p>
+        Je le fais avec ton accord : tu le donnes en t'inscrivant, puis en cliquant dans l'e-mail de
+        confirmation. Tu peux le retirer à tout moment avec le lien de désinscription présent dans
+        chaque newsletter.
+      </p>
+
+      <h2>À qui je confie ces données</h2>
+      <p>
+        À Lumail, le service qui envoie mes e-mails, exploité par la société Codelynx, LLC. Je ne
+        vends pas ton adresse.
+      </p>
+      <p>
+        Lumail garde la liste des inscrits en Allemagne. Certains de ses prestataires peuvent
+        traiter des données hors de l'Union européenne, par exemple pour archiver les e-mails
+        envoyés. Son contrat de traitement des données prévoit pour cela les clauses types de la
+        Commission européenne. Les détails sont sur{' '}
+        <a href="https://lumail.io/docs/legal/gdpr-in-lumail">la page de Lumail sur le RGPD</a>.
+      </p>
+
+      <h2>Combien de temps</h2>
+      <p>
+        Tant que tu es inscrit. Après ta désinscription, ton adresse reste marquée comme désinscrite
+        pour ne plus rien t'envoyer. Si tu veux qu'elle soit effacée, écris-moi.
+      </p>
+
+      <h2>Quand tu visites ce site</h2>
+      <p>
+        Il n'y a ni cookie, ni traceur, ni mesure d'audience. Si tu choisis un thème clair ou
+        sombre, ce choix reste dans ton navigateur. Quand tu envoies le formulaire, ton adresse IP
+        est gardée un moment en mémoire pour bloquer les envois en série. Le formulaire ne
+        l'enregistre pas ; s'il tombe en panne, elle peut apparaître dans le journal d'erreurs du
+        serveur.
+      </p>
+
+      <h2>Tes droits</h2>
+      <p>
+        Tu peux demander à voir tes données, à les corriger, à les récupérer ou à les faire effacer,
+        et t'opposer à leur utilisation. Écris-moi à l'adresse ci-dessus. Si ma réponse ne te
+        convient pas, tu peux t'adresser à <a href="https://www.cnil.fr/fr/plaintes">la CNIL</a>.
+      </p>
+    </div>
+  </div>
+</ResourceLayout>
+
+<style>
+  .top {
+    background: var(--resource-ink);
+    color: var(--resource-paper);
+    padding-block: var(--space-xl);
+  }
+  h1 {
+    margin: 0;
+  }
+  .text {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+</style>

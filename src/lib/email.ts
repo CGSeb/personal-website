@@ -1,4 +1,4 @@
-// E-mail protection without JavaScript (research § 11): the address is written as numeric HTML
+// E-mail and phone protection without JavaScript (research § 11): the value is written as numeric HTML
 // entities, which browsers decode but naive harvesters reading the raw HTML do not.
 
 export const encodeEntities = (value: string): string =>

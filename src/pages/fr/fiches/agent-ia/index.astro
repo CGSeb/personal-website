@@ -1,0 +1,278 @@
+---
+// Landing page of the resource « Es-tu coincé dans ton agent IA ? ». The form works without
+// JavaScript: the sign-up service sends the visitor back here, to `#merci` or `#erreur`.
+import { FRENCH_PAGES } from '../../../../i18n/routes';
+import ResourceLayout from '../../../../layouts/ResourceLayout.astro';
+
+const questions = [
+  'Comment on lance les tests et les vérifications ici ?',
+  'Quelles règles dois-tu respecter quand tu modifies ce projet ?',
+  'Quelle est ma méthode pour [une tâche que tu fais souvent] ?',
+];
+const contents = [
+  'Le message prêt à coller dans un autre agent',
+  'Comment lire ses réponses',
+  'Où ranger tes règles, tes méthodes et tes contrôles',
+  "Un modèle d'AGENTS.md à compléter",
+];
+---
+
+<ResourceLayout
+  title="Fiche gratuite : es-tu coincé dans ton agent IA ?"
+  description="Trois questions pour savoir ce que tu perdrais si ton agent IA s'arrêtait demain, et un modèle d'AGENTS.md à compléter."
+  path={FRENCH_PAGES.agentIa}
+  image="/fiches/agent-ia-partage.png"
+  imageAlt="Fiche gratuite : es-tu coincé dans ton agent IA ?"
+>
+  <div class="hero">
+    <div class="container columns">
+      <div>
+        <p class="kicker">Fiche gratuite, 4 pages</p>
+        <h1>
+          Es-tu <em>coincé</em> dans ton agent IA&nbsp;?
+        </h1>
+        <p class="lead">
+          Trois questions à poser à un autre agent pour voir ce que tu perdrais si le tien
+          s'arrêtait demain. Et où ranger chaque chose pour que ça reste à toi.
+        </p>
+
+        <div id="merci" class="status" tabindex="-1">
+          <h2>Regarde ta boîte mail</h2>
+          <p>
+            Je viens de t'envoyer un e-mail de confirmation. Clique sur le bouton qu'il contient et
+            la fiche arrive juste après. Rien reçu&nbsp;? Regarde dans les spams.
+          </p>
+          <p>Tu es déjà inscrit à ma newsletter&nbsp;? La fiche arrive directement.</p>
+        </div>
+        <p id="erreur" class="status" tabindex="-1">
+          Ça n'a pas marché. Vérifie ton adresse, puis réessaie dans quelques minutes.
+        </p>
+
+        <form action="/api/inscription" method="post">
+          <input type="hidden" name="fiche" value="agent-ia" />
+          <div class="trap" aria-hidden="true">
+            <label>
+              Laisse ce champ vide
+              <input type="text" name="site" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <label for="email">Ton adresse e-mail</label>
+          <div class="field">
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="toi@exemple.fr"
+              maxlength="254"
+              aria-describedby="mention"
+              required
+            />
+            <button type="submit">Recevoir la fiche</button>
+          </div>
+          <p id="mention" class="notice">
+            En t'inscrivant, tu reçois la fiche et ma newsletter : mes projets avec les agents, mes
+            méthodes et, de temps en temps, mes formations et mes produits. Tu peux te désinscrire
+            quand tu veux. <a href={FRENCH_PAGES.privacy}>Ce que je fais de ton adresse</a>.
+          </p>
+        </form>
+      </div>
+
+      <div class="prompt">
+        <p>Réponds à ces trois questions sur ce projet :</p>
+        <ol>
+          {questions.map((question) => (
+            <li>{question}</li>
+          ))}
+        </ol>
+        <p>Si tu ne trouves pas, écris «&nbsp;je ne sais pas&nbsp;». Ne devine pas.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container contents">
+    <h2>Dans la fiche</h2>
+    <ul>
+      {contents.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p>
+      Sébastien Michon, développeur. Je parle de la vie de développeur à l'heure de l'IA sur{' '}
+      <a href="https://www.youtube.com/@sebmichondev">ma chaîne YouTube</a>.
+    </p>
+  </section>
+</ResourceLayout>
+
+<style>
+  .hero {
+    background: var(--resource-ink);
+    color: var(--resource-paper);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  .hero :is(a, input, button):focus-visible {
+    outline-color: var(--resource-mint);
+  }
+  .columns {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .columns > * {
+    min-width: 0;
+  }
+  .kicker {
+    color: var(--resource-mint);
+    font-family: var(--resource-mono);
+    font-size: var(--step--1);
+  }
+  h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3.4vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: var(--space-m);
+  }
+  h1 em {
+    color: var(--resource-orange);
+    font-style: normal;
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 34em;
+    margin-bottom: var(--space-l);
+  }
+  form {
+    position: relative;
+    max-width: 36rem;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+  }
+  .field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+  .field > * {
+    min-height: 3rem;
+    border-radius: var(--radius);
+    font: inherit;
+  }
+  .field input {
+    flex: 1 1 15rem;
+    min-width: 0;
+    padding-inline: var(--space-m);
+    border: 1px solid var(--resource-line);
+    background: var(--resource-paper);
+    color: var(--resource-ink);
+  }
+  .field input::placeholder {
+    color: var(--resource-muted);
+    opacity: 1;
+  }
+  .field button {
+    flex: 1 0 auto;
+    padding-inline: var(--space-l);
+    border: 1px solid transparent;
+    background: var(--resource-orange);
+    color: var(--resource-ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .field button:hover {
+    background: var(--resource-paper);
+  }
+  .notice {
+    margin: var(--space-m) 0 0;
+    font-size: var(--step--1);
+  }
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .status {
+    display: none;
+    max-width: 36rem;
+    padding: var(--space-l);
+    border: 1px solid var(--resource-mint);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-l);
+    scroll-margin-top: var(--space-l);
+  }
+  .status:target {
+    display: block;
+  }
+  .status:focus {
+    outline: none;
+  }
+  .status h2 {
+    color: var(--resource-mint);
+  }
+  .status p:last-child {
+    margin: 0;
+  }
+  #erreur {
+    border-color: var(--resource-orange);
+    font-weight: 600;
+  }
+  #merci:target ~ form {
+    display: none;
+  }
+  .prompt {
+    align-self: center;
+    padding: var(--space-l);
+    border: 1px solid var(--resource-mint-soft);
+    border-radius: var(--radius);
+    font-family: var(--resource-mono);
+    font-size: var(--step--1);
+  }
+  .prompt p:first-child {
+    color: var(--resource-mint);
+  }
+  .prompt p:last-child {
+    margin: 0;
+  }
+  .prompt ol {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0 0 var(--space-m);
+    padding-left: 2em;
+  }
+  .prompt li::marker {
+    color: var(--resource-orange);
+  }
+  .contents {
+    padding-block: var(--space-2xl);
+  }
+  .contents ul {
+    display: grid;
+    column-gap: var(--space-xl);
+    margin: var(--space-l) 0 var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+  .contents li {
+    display: flex;
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--resource-line);
+  }
+  .contents li::before {
+    content: '✓';
+    content: '✓' / '';
+    color: var(--resource-green);
+    font-weight: 700;
+  }
+  @media (min-width: 60rem) {
+    .columns {
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .contents ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -2,6 +2,10 @@
 {
 	admin off
 	auto_https off
+	servers {
+		# The server's Caddy is the only client: trust the visitor address it forwards.
+		trusted_proxies static private_ranges
+	}
 }
 
 :8080 {
@@ -20,9 +24,25 @@
 	@static path /models/* /images/* /og/* /favicon.svg
 	header @static Cache-Control "public, max-age=86400"
 
-	file_server
+	# Sent by e-mail to subscribers: kept out of search results.
+	@resource path /fiches/*.pdf
+	header @resource X-Robots-Tag noindex
+
+	handle /api/* {
+		reverse_proxy signup:3000 {
+			header_up X-Real-IP {client_ip}
+		}
+	}
+
+	handle {
+		file_server
+	}
 
 	handle_errors {
+		# Sign-up service down: back to the form, with its error message.
+		@api path /api/*
+		redir @api /fr/fiches/agent-ia/#erreur 303
+
 		rewrite * /404.html
 		file_server
 	}
