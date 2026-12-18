@@ -1,0 +1,65 @@
+---
+import { getSite } from '../../../content';
+import { legal } from '../../../data/legal';
+import { FRENCH_PAGES } from '../../../i18n/routes';
+import ResourceLayout from '../../../layouts/ResourceLayout.astro';
+import { protectedMailto } from '../../../lib/email';
+
+const { profile } = await getSite();
+const mail = protectedMailto(profile.email);
+const mailLink = `<a href="${mail.href}">${mail.text}</a>`;
+---
+
+<ResourceLayout
+  title="Mentions légales du site de Sébastien Michon"
+  description="Qui publie ce site, comment me joindre et qui l'héberge."
+  path={FRENCH_PAGES.legal}
+>
+  <div class="top">
+    <div class="container">
+      <h1>Mentions légales</h1>
+    </div>
+  </div>
+  <div class="container text">
+    <div class="prose">
+      <h2>Éditeur du site</h2>
+      <ul>
+        <li>{profile.name} EI (entrepreneur individuel)</li>
+        {legal.address && <li>Adresse : {legal.address}</li>}
+        {legal.phone && <li>Téléphone : {legal.phone}</li>}
+        <li>
+          E-mail : <Fragment set:html={mailLink} />
+        </li>
+        {legal.siren && <li>SIREN : {legal.siren}</li>}
+      </ul>
+      <p>Directeur de la publication : {profile.name}.</p>
+
+      <h2>Hébergeur</h2>
+      <ul>
+        <li>{legal.host.name}</li>
+        <li>Adresse : {legal.host.address}</li>
+        <li>Téléphone : {legal.host.phone}</li>
+      </ul>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site n'utilise ni cookie ni traceur. Pour la newsletter, lis{' '}
+        <a href={FRENCH_PAGES.privacy}>ce que je fais de ton adresse e-mail</a>.
+      </p>
+    </div>
+  </div>
+</ResourceLayout>
+
+<style>
+  .top {
+    background: var(--resource-ink);
+    color: var(--resource-paper);
+    padding-block: var(--space-xl);
+  }
+  h1 {
+    margin: 0;
+  }
+  .text {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+</style>

@@ -43,8 +43,27 @@ test('the sheet and the privacy page are served', async ({ page, request }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/adresse e-mail/);
 });
 
+test('the legal notice is linked from the whole site', async ({ page }) => {
+  for (const [path, name] of [
+    ['/fr/', 'Mentions légales'],
+    ['/en/', 'Legal notice (in French)'],
+    [PAGE, 'Mentions légales'],
+  ] as const) {
+    await page.goto(path);
+    await page.locator('footer').getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mentions légales');
+    await expect(page.locator('main')).toContainText('OVH SAS');
+  }
+});
+
 test('nothing overflows @narrow', async ({ page }) => {
-  for (const path of [PAGE, `${PAGE}#merci`, '/fr/confidentialite/']) {
+  for (const path of [
+    PAGE,
+    `${PAGE}#merci`,
+    '/fr/confidentialite/',
+    '/fr/mentions-legales/',
+    '/en/',
+  ]) {
     await page.goto(path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

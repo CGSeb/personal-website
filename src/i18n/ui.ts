@@ -14,7 +14,8 @@ const fr = {
   'home.allProjects': 'Voir tous les projets',
   'home.explore3d': 'Explorer le portfolio en 3D',
   'scene.title': 'Explorer le portfolio en 3D',
-  'scene.description': 'Une pièce en 3D vue de haut où découvrir les projets, diplômes et expériences de {name}.',
+  'scene.description':
+    'Une pièce en 3D vue de haut où découvrir les projets, diplômes et expériences de {name}.',
   'scene.intro': 'Déplace la vue, zoome et touche un objet pour en savoir plus.',
   'scene.written': 'Voir la version écrite',
   'scene.loading': 'Chargement de la scène…',
@@ -24,7 +25,8 @@ const fr = {
   'scene.group.experience': 'Expériences',
   'scene.group.welcome': 'Bienvenue',
   'scene.avatar.name': 'Sébastien',
-  'scene.avatar.welcome': 'Bonjour, c’est Sébastien, bienvenue sur mon portfolio 3D. Navigue dans la pièce pour la découvrir.',
+  'scene.avatar.welcome':
+    'Bonjour, c’est Sébastien, bienvenue sur mon portfolio 3D. Navigue dans la pièce pour la découvrir.',
   'scene.close': 'Fermer',
   'scene.more': 'En savoir plus',
   'scene.recenter': 'Recentrer la vue',
@@ -34,13 +36,17 @@ const fr = {
   'scene.overflow.education': 'Autres diplômes',
   'scene.overflow.experience': 'Autres expériences',
   'scene.choice.title': 'Animations réduites',
-  'scene.choice.text': 'Tu as demandé moins d’animations ou une économie de données. La scène 3D reste disponible, avec des mouvements réduits.',
+  'scene.choice.text':
+    'Tu as demandé moins d’animations ou une économie de données. La scène 3D reste disponible, avec des mouvements réduits.',
   'scene.choice.continue': 'Continuer en 3D',
-  'scene.noscript': 'La scène 3D a besoin de JavaScript. Tout le contenu est aussi dans la version écrite.',
-  'scene.fallback.webgl': 'Ton navigateur ne peut pas afficher la 3D. Tout le contenu est dans la version écrite et dans la liste ci-dessous.',
+  'scene.noscript':
+    'La scène 3D a besoin de JavaScript. Tout le contenu est aussi dans la version écrite.',
+  'scene.fallback.webgl':
+    'Ton navigateur ne peut pas afficher la 3D. Tout le contenu est dans la version écrite et dans la liste ci-dessous.',
   'scene.fallback.error': 'La scène n’a pas pu se charger.',
   'scene.fallback.retry': 'Réessayer',
-  'scene.fallback.slow': 'La scène semble trop lente sur cet appareil. La version écrite sera plus agréable.',
+  'scene.fallback.slow':
+    'La scène semble trop lente sur cet appareil. La version écrite sera plus agréable.',
   'scene.fallback.stay': 'Rester en 3D',
   'projects.title': 'Projets',
   'projects.description': 'Tous les projets : applications, outils et créations.',
@@ -92,6 +98,7 @@ const fr = {
   'video.play': 'Lire la vidéo : {title}',
   'video.notice': 'La vidéo est hébergée par un service tiers et ne se charge qu’après un clic.',
   'footer.rights': 'Tous droits réservés.',
+  'footer.legal': 'Mentions légales',
   'experienceType.employment': 'Emploi',
   'experienceType.freelance': 'Indépendant',
   'experienceType.internship': 'Stage',
@@ -117,7 +124,8 @@ const en = {
   'home.allProjects': 'See all projects',
   'home.explore3d': 'Explore the portfolio in 3D',
   'scene.title': 'Explore the portfolio in 3D',
-  'scene.description': 'A 3D room seen from above to discover the projects, education and experience of {name}.',
+  'scene.description':
+    'A 3D room seen from above to discover the projects, education and experience of {name}.',
   'scene.intro': 'Move the view, zoom and tap an object to learn more.',
   'scene.written': 'See the written version',
   'scene.loading': 'Loading the scene…',
@@ -127,7 +135,8 @@ const en = {
   'scene.group.experience': 'Experience',
   'scene.group.welcome': 'Welcome',
   'scene.avatar.name': 'Sébastien',
-  'scene.avatar.welcome': 'Hi, it’s Sébastien, welcome to my 3D portfolio. Move around the room to discover it.',
+  'scene.avatar.welcome':
+    'Hi, it’s Sébastien, welcome to my 3D portfolio. Move around the room to discover it.',
   'scene.close': 'Close',
   'scene.more': 'Learn more',
   'scene.recenter': 'Recenter the view',
@@ -137,13 +146,17 @@ const en = {
   'scene.overflow.education': 'More education',
   'scene.overflow.experience': 'More experience',
   'scene.choice.title': 'Reduced motion',
-  'scene.choice.text': 'You asked for less motion or to save data. The 3D scene is still available, with reduced movement.',
+  'scene.choice.text':
+    'You asked for less motion or to save data. The 3D scene is still available, with reduced movement.',
   'scene.choice.continue': 'Continue in 3D',
-  'scene.noscript': 'The 3D scene needs JavaScript. All the content is also in the written version.',
-  'scene.fallback.webgl': 'Your browser cannot display 3D. All the content is in the written version and in the list below.',
+  'scene.noscript':
+    'The 3D scene needs JavaScript. All the content is also in the written version.',
+  'scene.fallback.webgl':
+    'Your browser cannot display 3D. All the content is in the written version and in the list below.',
   'scene.fallback.error': 'The scene could not load.',
   'scene.fallback.retry': 'Try again',
-  'scene.fallback.slow': 'The scene seems too slow on this device. The written version will be more comfortable.',
+  'scene.fallback.slow':
+    'The scene seems too slow on this device. The written version will be more comfortable.',
   'scene.fallback.stay': 'Stay in 3D',
   'projects.title': 'Projects',
   'projects.description': 'All projects: applications, tools and creative work.',
@@ -195,6 +208,7 @@ const en = {
   'video.play': 'Play the video: {title}',
   'video.notice': 'The video is hosted by a third-party service and only loads after a click.',
   'footer.rights': 'All rights reserved.',
+  'footer.legal': 'Legal notice (in French)',
   'experienceType.employment': 'Employment',
   'experienceType.freelance': 'Freelance',
   'experienceType.internship': 'Internship',

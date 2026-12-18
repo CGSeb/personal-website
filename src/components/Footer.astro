@@ -1,5 +1,5 @@
 ---
-import { SECTIONS, urlFor, type Lang } from '../i18n/routes';
+import { FRENCH_PAGES, SECTIONS, urlFor, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getSite } from '../content';
 
@@ -17,7 +17,12 @@ const year = new Date().getFullYear();
     <p>
       © {year} {profile.name}. {t(lang, 'footer.rights')}
     </p>
-    {SECTIONS.contact && <a href={urlFor('contact', lang)}>{t(lang, 'nav.contact')}</a>}
+    <div class="links">
+      <a href={FRENCH_PAGES.legal} hreflang="fr">
+        {t(lang, 'footer.legal')}
+      </a>
+      {SECTIONS.contact && <a href={urlFor('contact', lang)}>{t(lang, 'nav.contact')}</a>}
+    </div>
   </div>
 </footer>
 
@@ -36,6 +41,11 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: var(--space-s);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
   }
   p {
     margin: 0;

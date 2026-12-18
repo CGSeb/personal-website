@@ -26,7 +26,7 @@ const attr = (html, regex) => html.match(regex)?.[1];
 const count = (html, regex) => (html.match(regex) ?? []).length;
 
 // Same list as FRENCH_PAGES in src/i18n/routes.ts: no English version, so no hreflang.
-const FRENCH_ONLY = /^\/fr\/(fiches\/.+|confidentialite)\/$/;
+const FRENCH_ONLY = /^\/fr\/(fiches\/.+|confidentialite|mentions-legales)\/$/;
 
 const titles = new Map();
 const descriptions = new Map();

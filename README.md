@@ -58,6 +58,7 @@ seulement (exception à la règle bilingue : la chaîne est en français) :
 | `/fr/fiches/agent-ia/` | page d'inscription de la fiche « Es-tu coincé dans ton agent IA ? » |
 | `/fiches/fiche-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
 | `/fr/confidentialite/` | ce que deviennent les adresses e-mail |
+| `/fr/mentions-legales/` | mentions légales de tout le site |
 
 Le formulaire fonctionne sans JavaScript. Il est envoyé à `/api/inscription`, un petit service Node
 sans dépendance ([`services/inscription/`](services/inscription/)) qui ajoute l'adresse dans Lumail
@@ -73,6 +74,10 @@ son seul propriétaire (`chmod 600 signup.env`), puis `docker compose pull && do
 La clé ne va jamais dans le dépôt. Pour revenir à une version
 publiée avant ce service avec `PORTFOLIO_TAG`, ne relancer que le site :
 `docker compose up -d --no-deps site`.
+
+**Mentions légales** : adresse, téléphone et SIREN se remplissent dans
+[`src/data/legal.ts`](src/data/legal.ts). Un champ vide n'est pas affiché, et « Publish image » le
+signale.
 
 **Ajouter une fiche** : sa page dans `src/pages/fr/fiches/`, son adresse dans `FRENCH_PAGES`
 (`src/i18n/routes.ts`), son étiquette dans `RESOURCES` (`services/inscription/server.ts`), son PDF
