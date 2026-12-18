@@ -5,6 +5,7 @@
 export const legal = {
   /** Address of the business as registered with Insee (home or domiciliation company). */
   address: '',
+  /** Hidden from simple robots: written as HTML entities in the page. */
   phone: '',
   /** Nine digits. */
   siren: '',

@@ -3,7 +3,7 @@ import { getSite } from '../../../content';
 import { legal } from '../../../data/legal';
 import { FRENCH_PAGES } from '../../../i18n/routes';
 import ResourceLayout from '../../../layouts/ResourceLayout.astro';
-import { protectedMailto } from '../../../lib/email';
+import { encodeEntities, protectedMailto } from '../../../lib/email';
 
 const { profile } = await getSite();
 const mail = protectedMailto(profile.email);
@@ -26,7 +26,11 @@ const mailLink = `<a href="${mail.href}">${mail.text}</a>`;
       <ul>
         <li>{profile.name} EI (entrepreneur individuel)</li>
         {legal.address && <li>Adresse : {legal.address}</li>}
-        {legal.phone && <li>Téléphone : {legal.phone}</li>}
+        {legal.phone && (
+          <li>
+            Téléphone : <Fragment set:html={encodeEntities(legal.phone)} />
+          </li>
+        )}
         <li>
           E-mail : <Fragment set:html={mailLink} />
         </li>
