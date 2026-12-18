@@ -11,6 +11,15 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
+# Newsletter sign-up service, published as its own image (`--target signup`). Node runs the TypeScript
+# files as they are.
+FROM node:24-alpine AS signup
+WORKDIR /app
+COPY services/inscription/ ./
+USER node
+EXPOSE 3000
+CMD ["node", "main.ts"]
+
 FROM caddy:2-alpine
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/dist /srv

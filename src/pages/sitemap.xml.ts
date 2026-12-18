@@ -3,6 +3,7 @@
 // link translated slugs such as /fr/projets/ and /en/projects/.
 import type { APIRoute } from 'astro';
 import { getSite } from '../content';
+import { FRENCH_PAGES } from '../i18n/routes';
 import { allPages } from '../lib/pages';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -17,12 +18,17 @@ export const GET: APIRoute = async ({ site }) => {
   </url>`,
     ),
   );
+  const frenchOnly = Object.values(FRENCH_PAGES).map(
+    (path) => `  <url>
+    <loc>${abs(path)}</loc>
+  </url>`,
+  );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>${abs('/')}</loc>
   </url>
-${entries.join('\n')}
+${[...frenchOnly, ...entries].join('\n')}
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

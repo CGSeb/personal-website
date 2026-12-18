@@ -1,0 +1,127 @@
+---
+// Layout of the resource pages linked from the YouTube channel, in French only: the channel's
+// identity instead of the portfolio's, and no menu that would lead away from the form.
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/resource.css';
+import bricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import { getSite } from '../content';
+import { FRENCH_PAGES, urlFor } from '../i18n/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { title, description, path, image = '/og/fr.png', imageAlt } = Astro.props;
+const { profile } = await getSite();
+const url = new URL(path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url,
+  inLanguage: 'fr',
+  author: { '@type': 'Person', name: profile.name, url: Astro.site!.href },
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="resource">
+    <a class="skip-link" href="#main">
+      Aller au contenu
+    </a>
+    <header>
+      <div class="container">
+        <a href={urlFor('home', 'fr')}>{profile.name}</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <nav class="container" aria-label="Liens du site">
+        <a href="https://www.youtube.com/@sebmichondev">Chaîne YouTube</a>
+        <a href={FRENCH_PAGES.privacy}>Confidentialité</a>
+        <a href={urlFor('contact', 'fr')}>Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .resource {
+    color-scheme: light;
+    background: var(--resource-paper);
+    color: var(--resource-ink);
+    font-family: var(--resource-font);
+  }
+  .resource :global(:is(h1, h2, h3)) {
+    font-family: var(--resource-font);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .resource :global(a) {
+    color: inherit;
+  }
+  .resource :global(:focus-visible) {
+    outline-color: var(--resource-green);
+  }
+  .resource .skip-link {
+    background: var(--resource-paper);
+  }
+  header {
+    background: var(--resource-ink);
+    padding-top: var(--space-l);
+  }
+  .resource header a {
+    color: var(--resource-mint);
+    font-family: var(--resource-mono);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .resource header a:hover {
+    text-decoration: underline;
+  }
+  .resource header a:focus-visible {
+    outline-color: var(--resource-mint);
+  }
+  footer {
+    border-top: 1px solid var(--resource-line);
+    padding-block: var(--space-l);
+    font-size: var(--step--1);
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+  }
+</style>

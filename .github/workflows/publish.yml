@@ -27,3 +27,12 @@ jobs:
           tags: |
             ghcr.io/cgseb/personal-website:latest
             ghcr.io/cgseb/personal-website:${{ github.sha }}
+      - name: Newsletter sign-up service
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: signup
+          push: true
+          tags: |
+            ghcr.io/cgseb/personal-website:signup-latest
+            ghcr.io/cgseb/personal-website:signup-${{ github.sha }}
