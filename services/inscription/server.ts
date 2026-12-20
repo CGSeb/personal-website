@@ -6,6 +6,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 export const ENDPOINT = '/api/inscription';
 const LUMAIL_URL = 'https://lumail.io/api/v2/subscribers';
 const MAX_BODY_BYTES = 4096;
+const MAX_ATTEMPTS = 5;
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/;
 
 /** Resource of the form's `fiche` field -> its page and the Lumail tag that sends it. */
@@ -24,6 +25,22 @@ export interface Options {
   log?: (message: string) => void;
   maxPerWindow?: number;
   windowMs?: number;
+  retryDelayMs?: number;
+}
+
+function causeOf(error: unknown): { code?: string; syscall?: string } {
+  return ((error as Error | undefined)?.cause as { code?: string; syscall?: string }) ?? {};
+}
+
+/** The connection never opened, so nothing was sent: trying again cannot subscribe twice. */
+function failedToConnect(error: unknown): boolean {
+  const cause = causeOf(error);
+  return (
+    cause instanceof AggregateError ||
+    cause.syscall === 'connect' ||
+    cause.syscall === 'getaddrinfo' ||
+    cause.code === 'UND_ERR_CONNECT_TIMEOUT'
+  );
 }
 
 /** Rate limit key of an address: an IPv6 visitor owns a whole /64, so it counts as one. */
@@ -73,6 +90,7 @@ export function createSignupServer(options: Options): Server {
     log = console.error,
     maxPerWindow = 5,
     windowMs = 10 * 60_000,
+    retryDelayMs = 200,
   } = options;
   const allowed = rateLimiter(maxPerWindow, windowMs, now);
 
@@ -81,19 +99,25 @@ export function createSignupServer(options: Options): Server {
       log('LUMAIL_API_KEY is missing: sign-ups are refused');
       return false;
     }
-    try {
-      const response = await send(LUMAIL_URL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        // `skipDoubleOptIn` and `resubscribe` stay out: anyone can type someone else's address here.
-        body: JSON.stringify({ email, tags: [tag], triggerWorkflows: true }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (!response.ok) log(`Lumail answered HTTP ${response.status}`);
-      return response.ok;
-    } catch (error) {
-      log(`Lumail is unreachable: ${error instanceof Error ? error.name : 'unknown error'}`);
-      return false;
+    const signal = AbortSignal.timeout(10_000);
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await send(LUMAIL_URL, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          // `skipDoubleOptIn` and `resubscribe` stay out: anyone can type someone else's address here.
+          body: JSON.stringify({ email, tags: [tag], triggerWorkflows: true }),
+          signal,
+        });
+        if (!response.ok) log(`Lumail answered HTTP ${response.status}`);
+        return response.ok;
+      } catch (error) {
+        const reason =
+          causeOf(error).code ?? (error instanceof Error ? error.name : 'unknown error');
+        log(`Lumail is unreachable (attempt ${attempt}): ${reason}`);
+        if (attempt === MAX_ATTEMPTS || signal.aborted || !failedToConnect(error)) return false;
+        await new Promise((done) => setTimeout(done, retryDelayMs * attempt));
+      }
     }
   }
 

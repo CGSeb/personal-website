@@ -146,6 +146,45 @@ describe('sign-up', () => {
   });
 });
 
+describe('lost connections to Lumail', () => {
+  const lost = () =>
+    new TypeError('fetch failed', {
+      cause: Object.assign(new AggregateError([]), { code: 'ETIMEDOUT' }),
+    });
+
+  it('tries again when the connection never opened', async () => {
+    const lumail = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(lost())
+      .mockRejectedValueOnce(lost())
+      .mockResolvedValue(new Response('{}', { status: 200 }));
+    const { post, log } = await start({ fetch: lumail, retryDelayMs: 1 });
+    expect((await post(valid)).headers.get('location')).toBe(`${PAGE}#merci`);
+    expect(lumail).toHaveBeenCalledTimes(3);
+    expect(log).toHaveBeenCalledWith('Lumail is unreachable (attempt 1): ETIMEDOUT');
+  });
+
+  it('gives up after five attempts', async () => {
+    const lumail = vi.fn<typeof fetch>().mockImplementation(async () => {
+      throw lost();
+    });
+    const { post } = await start({ fetch: lumail, retryDelayMs: 1 });
+    expect((await post(valid)).headers.get('location')).toBe(`${PAGE}#erreur`);
+    expect(lumail).toHaveBeenCalledTimes(5);
+  });
+
+  it('never repeats a request that may have been received', async () => {
+    const lumail = vi.fn<typeof fetch>().mockRejectedValue(
+      new TypeError('fetch failed', {
+        cause: Object.assign(new Error('read'), { code: 'ECONNRESET', syscall: 'read' }),
+      }),
+    );
+    const { post } = await start({ fetch: lumail, retryDelayMs: 1 });
+    expect((await post(valid)).headers.get('location')).toBe(`${PAGE}#erreur`);
+    expect(lumail).toHaveBeenCalledOnce();
+  });
+});
+
 describe('resources', () => {
   it('each one has a page on the site', () => {
     for (const { page } of Object.values(RESOURCES))
