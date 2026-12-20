@@ -1,0 +1,43 @@
+---
+import ResourceSignup from '../../../../components/ResourceSignup.astro';
+import { FRENCH_PAGES } from '../../../../i18n/routes';
+
+const proofs = [
+  'Le résultat des contrôles, avec la commande lancée.',
+  'Ce qui a changé dans les tests, et pourquoi.',
+  "Ce que tu as essayé pour de vrai, avec des captures d'écran.",
+  "La liste de ce que tu n'as pas vérifié.",
+];
+const contents = [
+  'Le message prêt à coller en fin de tâche',
+  'Les quatre preuves à exiger',
+  'Les signes qui doivent te faire douter',
+  'Combien de preuves demander selon le risque',
+];
+---
+
+<ResourceSignup
+  resource="preuves"
+  path={FRENCH_PAGES.proofs}
+  title="Fiche gratuite : les preuves à demander à ton agent IA"
+  description="Un message à coller et quatre preuves à exiger avant d'accepter le travail d'un agent IA, sans le croire sur parole."
+  pages={2}
+  contents={contents}
+>
+  <Fragment slot="heading">
+    Les <em>preuves</em> à demander à ton agent IA
+  </Fragment>
+  <Fragment slot="lead">
+    Le message à coller avant d'accepter le travail de ton agent, et comment lire sa réponse. Pour
+    savoir si c'est vraiment fait, sans le croire sur parole.
+  </Fragment>
+  <Fragment slot="prompt">
+    <p>Avant de dire que c'est fait, donne-moi les preuves.</p>
+    <ol>
+      {proofs.map((proof) => (
+        <li>{proof}</li>
+      ))}
+    </ol>
+    <p>N'écris pas «&nbsp;j'ai vérifié&nbsp;» sans montrer comment.</p>
+  </Fragment>
+</ResourceSignup>
