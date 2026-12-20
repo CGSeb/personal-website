@@ -40,6 +40,11 @@
 
 	handle_errors {
 		# Sign-up service down: back to the form, with its error message.
+		@rules {
+			path /api/*
+			header Referer */fr/fiches/regles/*
+		}
+		redir @rules /fr/fiches/regles/#erreur 303
 		@api path /api/*
 		redir @api /fr/fiches/agent-ia/#erreur 303
 

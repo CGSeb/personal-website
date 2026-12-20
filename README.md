@@ -57,6 +57,8 @@ seulement (exception à la règle bilingue : la chaîne est en français) :
 |---|---|
 | `/fr/fiches/agent-ia/` | page d'inscription de la fiche « Es-tu coincé dans ton agent IA ? » |
 | `/fiches/fiche-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
+| `/fr/fiches/regles/` | page d'inscription de la fiche « Trie les règles de ton agent IA » |
+| `/fiches/fiche-trier-regles-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
 | `/fr/confidentialite/` | ce que deviennent les adresses e-mail |
 | `/fr/mentions-legales/` | mentions légales de tout le site |
 
@@ -79,9 +81,11 @@ publiée avant ce service avec `PORTFOLIO_TAG`, ne relancer que le site :
 [`src/data/legal.ts`](src/data/legal.ts). Un champ vide n'est pas affiché, et « Publish image » le
 signale.
 
-**Ajouter une fiche** : sa page dans `src/pages/fr/fiches/`, son adresse dans `FRENCH_PAGES`
-(`src/i18n/routes.ts`), son étiquette dans `RESOURCES` (`services/inscription/server.ts`), son PDF
-dans `public/fiches/`.
+**Ajouter une fiche** : sa page dans `src/pages/fr/fiches/` (composant `ResourceSignup`), son adresse
+dans `FRENCH_PAGES` (`src/i18n/routes.ts`), son étiquette dans `RESOURCES`
+(`services/inscription/server.ts`), son PDF et son image de partage (`<clé>-partage.png`,
+1200 × 630) dans `public/fiches/`, son retour en cas d'erreur dans `deploy/Caddyfile`, et dans
+Lumail une automatisation pour son étiquette.
 
 ## Le style et le thème
 

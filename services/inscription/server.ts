@@ -11,6 +11,7 @@ const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/;
 /** Resource of the form's `fiche` field -> its page and the Lumail tag that sends it. */
 export const RESOURCES: Readonly<Record<string, { page: string; tag: string }>> = {
   'agent-ia': { page: '/fr/fiches/agent-ia/', tag: 'fiche-agent-ia' },
+  regles: { page: '/fr/fiches/regles/', tag: 'fiche-regles' },
 };
 const DEFAULT_PAGE = '/fr/fiches/agent-ia/';
 

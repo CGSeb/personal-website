@@ -61,6 +61,13 @@ describe('sign-up', () => {
     });
   });
 
+  it('gives each resource its own tag and page', async () => {
+    const { post, lumail } = await start();
+    const response = await post({ ...valid, fiche: 'regles' });
+    expect(response.headers.get('location')).toBe('/fr/fiches/regles/#merci');
+    expect(JSON.parse(String(lumail.mock.calls[0]![1]!.body)).tags).toEqual(['fiche-regles']);
+  });
+
   it('never lets the form choose the tags or skip the confirmation', async () => {
     const { post, lumail } = await start();
     await post({ ...valid, tags: 'client', skipDoubleOptIn: 'true', resubscribe: 'true' });
