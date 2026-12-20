@@ -1,0 +1,42 @@
+---
+import ResourceSignup from '../../../../components/ResourceSignup.astro';
+import { FRENCH_PAGES } from '../../../../i18n/routes';
+
+const answers = [
+  'Non : une barrière',
+  'Oui, et un outil peut le vérifier : un contrôle',
+  "Oui, et c'est du jugement : une phrase, avec la raison",
+];
+const contents = [
+  'La question qui trie toutes tes règles',
+  'Le message à coller pour que ton agent fasse la liste',
+  'Un exemple de barrière pour Claude Code, et ses limites',
+  "Trois étapes pour vérifier qu'elle bloque",
+];
+---
+
+<ResourceSignup
+  resource="regles"
+  path={FRENCH_PAGES.rules}
+  title="Fiche gratuite : trie les règles de ton agent IA"
+  description="Une question et un message à coller pour savoir quelles règles de ton agent IA ont besoin d'une vraie barrière."
+  pages={2}
+  contents={contents}
+>
+  <Fragment slot="heading">
+    Trie les <em>règles</em> de ton agent IA
+  </Fragment>
+  <Fragment slot="lead">
+    Écrire «&nbsp;jamais&nbsp;» à ton agent ne suffit pas. Une question pour savoir quelles règles
+    peuvent rester des phrases, et lesquelles ont besoin d'une vraie barrière.
+  </Fragment>
+  <Fragment slot="prompt">
+    <p>Si mon agent se trompe une seule fois, est-ce que je peux revenir en arrière&nbsp;?</p>
+    <ol>
+      {answers.map((answer) => (
+        <li>{answer}</li>
+      ))}
+    </ol>
+    <p>Une phrase, ton agent l'interprète. Une barrière, il la rencontre.</p>
+  </Fragment>
+</ResourceSignup>

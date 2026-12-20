@@ -76,6 +76,7 @@ export function urlFor(type: PageType, lang: Lang, slug?: string): string {
  */
 export const FRENCH_PAGES = {
   agentIa: '/fr/fiches/agent-ia/',
+  rules: '/fr/fiches/regles/',
   privacy: '/fr/confidentialite/',
   legal: '/fr/mentions-legales/',
 } as const;
