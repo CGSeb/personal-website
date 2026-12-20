@@ -10,6 +10,11 @@ const SHEETS = [
     path: '/fr/fiches/regles/',
     pdf: '/fiches/fiche-trier-regles-agent-ia.pdf',
   },
+  {
+    resource: 'preuves',
+    path: '/fr/fiches/preuves/',
+    pdf: '/fiches/fiche-preuves-agent-ia.pdf',
+  },
 ];
 
 for (const { resource, path, pdf } of SHEETS) {

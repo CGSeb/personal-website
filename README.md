@@ -59,6 +59,8 @@ seulement (exception à la règle bilingue : la chaîne est en français) :
 | `/fiches/fiche-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
 | `/fr/fiches/regles/` | page d'inscription de la fiche « Trie les règles de ton agent IA » |
 | `/fiches/fiche-trier-regles-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
+| `/fr/fiches/preuves/` | page d'inscription de la fiche « Les preuves à demander à ton agent IA » |
+| `/fiches/fiche-preuves-agent-ia.pdf` | la fiche, dont le lien est envoyé par e-mail |
 | `/fr/confidentialite/` | ce que deviennent les adresses e-mail |
 | `/fr/mentions-legales/` | mentions légales de tout le site |
 
