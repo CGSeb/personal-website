@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/resource.css';
 import bricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import Analytics from '../components/Analytics.astro';
 import { getSite } from '../content';
 import { FRENCH_PAGES, urlFor } from '../i18n/routes';
 
@@ -53,6 +54,7 @@ const jsonLd = {
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
   </head>
   <body class="resource">
     <a class="skip-link" href="#main">

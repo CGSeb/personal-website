@@ -28,6 +28,18 @@
 	@resource path /fiches/*.pdf
 	header @resource X-Robots-Tag noindex
 
+	# Only expose the tracker and event endpoint on the public domain.
+	handle /script.js {
+		@invalidRead not method GET HEAD
+		respond @invalidRead 405
+		reverse_proxy 10.8.0.1:3001
+	}
+	handle /api/send {
+		@invalidSend not method POST
+		respond @invalidSend 405
+		reverse_proxy 10.8.0.1:3001
+	}
+
 	handle /api/* {
 		reverse_proxy signup:3000 {
 			header_up X-Real-IP {client_ip}
@@ -39,6 +51,9 @@
 	}
 
 	handle_errors {
+		@analytics path /script.js /api/send
+		respond @analytics 502
+
 		# Sign-up service down: back to the form, with its error message.
 		@rules {
 			path /api/*

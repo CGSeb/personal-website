@@ -1,0 +1,6 @@
+---
+// Only the deployed Caddy server provides the tracker and event routes.
+const websiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+---
+
+{websiteId && <script is:inline defer src="/script.js" data-website-id={websiteId}></script>}

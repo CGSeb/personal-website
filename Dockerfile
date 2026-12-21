@@ -9,6 +9,7 @@ RUN apt-get update \
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG PUBLIC_UMAMI_WEBSITE_ID=675f782c-4618-436d-9b96-9fdd370f1c14
 RUN npm run build
 
 # Newsletter sign-up service, published as its own image (`--target signup`). Node runs the TypeScript
