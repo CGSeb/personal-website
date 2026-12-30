@@ -1,0 +1,37 @@
+---
+import ResourceSignup from '../../../../components/ResourceSignup.astro';
+import { FRENCH_PAGES } from '../../../../i18n/routes';
+
+const contents = [
+  'Deux projets au choix, un quiz ou un compteur de points',
+  'Un test à rejouer sur les deux versions de ton appli',
+  'Une grille à remplir pour comparer ton code à celui de l’IA',
+  'Un premier changement à confier à ton agent',
+];
+---
+
+<ResourceSignup
+  resource="reapprendre"
+  path={FRENCH_PAGES.relearn}
+  title="Fiche gratuite | Une appli, deux façons de la coder"
+  description="Apprends à développer en codant un quiz ou un compteur de points à la main, puis avec l’IA. Compare tes deux versions dans cette fiche PDF remplissable."
+  pages={2}
+  contents={contents}
+>
+  <Fragment slot="heading">
+    Une appli, <em>deux façons</em> de la coder
+  </Fragment>
+  <Fragment slot="lead">
+    Code ta première appli à la main. Puis laisse l’IA repartir de zéro avec la même consigne.
+    Qu’est-ce que tu garderais de ta version à toi&nbsp;?
+  </Fragment>
+  <Fragment slot="prompt">
+    <p>Imagine que tu codes un quiz. Tu as 8 sur 10. Lesquelles as-tu ratées&nbsp;?</p>
+    <ol>
+      <li>Rate exprès les questions 3 et 7.</li>
+      <li>Rejoue uniquement ces deux questions.</li>
+      <li>Refais le test sur la version de l’IA.</li>
+    </ol>
+    <p>Regarde comment chaque version retrouve les deux questions à rejouer.</p>
+  </Fragment>
+</ResourceSignup>

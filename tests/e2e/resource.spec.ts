@@ -11,6 +11,11 @@ const SHEETS = [
     pdf: '/fiches/fiche-trier-regles-agent-ia.pdf',
   },
   {
+    resource: 'reapprendre',
+    path: '/fr/fiches/reapprendre/',
+    pdf: '/fiches/fiche-reapprendre.pdf',
+  },
+  {
     resource: 'preuves',
     path: '/fr/fiches/preuves/',
     pdf: '/fiches/fiche-preuves-agent-ia.pdf',
