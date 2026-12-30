@@ -14,8 +14,8 @@ technologies: [typescript, react, nodejs, postgresql, ai]
 cover:
   src: ./cover.webp
   alt:
-    fr: "Vue d'ensemble de FactoryDeck sur des données de démonstration : les issues rangées de prêtes à fusionnées, avec leur score de sérénité et leur coût en tokens"
-    en: "FactoryDeck overview on demo data: issues sorted from ready to merged, with their serenity score and token cost"
+    fr: "Accueil de FactoryDeck avec les données de démo des sept derniers jours, les issues par étape, les décisions en attente et les indicateurs de santé de l’usine"
+    en: "FactoryDeck dashboard with seven days of demo data, issues by stage, pending decisions and factory health metrics"
 gallery:
   - src: ./screen-issue.webp
     alt:
@@ -31,3 +31,4 @@ links:
   - { kind: other, url: https://github.com/CGSeb/factorydeck/releases/tag/v1.0.0, label: { fr: Version 1.0, en: Release 1.0 } }
 experience: [cg-seb]
 featured: true
+order: 0
