@@ -61,7 +61,7 @@ describe('sign-up', () => {
     });
   });
 
-  it.each(['regles', 'preuves'])('gives each resource its own tag and page: %s', async (fiche) => {
+  it.each(['regles', 'preuves', 'reapprendre'])('gives each resource its own tag and page: %s', async (fiche) => {
     const { post, lumail } = await start();
     const response = await post({ ...valid, fiche });
     expect(response.headers.get('location')).toBe(`/fr/fiches/${fiche}/#merci`);

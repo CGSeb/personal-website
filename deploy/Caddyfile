@@ -45,6 +45,11 @@
 			header Referer */fr/fiches/regles/*
 		}
 		redir @rules /fr/fiches/regles/#erreur 303
+		@relearn {
+			path /api/*
+			header Referer */fr/fiches/reapprendre/*
+		}
+		redir @relearn /fr/fiches/reapprendre/#erreur 303
 		@proofs {
 			path /api/*
 			header Referer */fr/fiches/preuves/*
